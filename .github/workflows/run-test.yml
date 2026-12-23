@@ -1,21 +1,26 @@
 name: CSS nite Coder's High CI
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main, develop ]
+    branches: [main, develop]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
       - name: Npm install
-        run: |
-          npm install -g npm@8
-          npm ci
+        run: npm ci
       - name: Running this format
         run: npm run format
       - name: Running this Lint
         run: npm run lint
+      - name: Running type-check and build
+        run: npm run build
+      - name: Running unit tests
+        run: npm run test:unit -- --run
