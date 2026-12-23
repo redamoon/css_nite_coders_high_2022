@@ -13,6 +13,8 @@ dist
 dist-ssr
 coverage
 *.local
+.eslintcache
+node_modules/.tmp
 
 /cypress/videos/
 /cypress/screenshots/
