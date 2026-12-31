@@ -58,7 +58,7 @@
   "overrides": {
     "tmp": "^0.2.7",
     "js-beautify": {
-      "glob": "^14.0.9",
+      "glob": "^15.0.20",
       "editorconfig": "^4.0.3"
     },
     "minimatch": "^11.0.25"
